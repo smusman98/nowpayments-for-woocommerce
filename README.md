@@ -4,7 +4,7 @@ Donate link: https://coderpress.co/products/nowpayments-for-woocommerce/?utm_sou
 Tags: woocommerce crypto, cryptocurrency payments, bitcoin payment gateway, crypto checkout, ethereum
 Requires at least: 4.9
 Tested up to: 7.1
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -149,6 +149,9 @@ Please report security bugs found in the source code of the undefined plugin thr
 ---
 
 == Changelog ==
+
+= 1.4.3 – Dec 30, 2026 =
+* NEW - Added YooAnalytics banner on the Settings, Product and Order pages.
 
 = 1.4.2 – July 20, 2026 =
 * Updated SDK to latest version.
