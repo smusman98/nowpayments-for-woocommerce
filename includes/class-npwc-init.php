@@ -107,6 +107,7 @@ class NPWC_Init {
 		require 'class-npwc-gateway.php';
 		require 'wc-gateway-register.php';
 		require 'class-npec-api.php';
+		require 'class-npwc-yooanalytics-banner.php';
 	}
 
 	/**
@@ -126,6 +127,8 @@ class NPWC_Init {
 		add_action( 'in_admin_header', array( $this, 'suppress_foreign_admin_notices_on_dashboard' ), 1000 );
 		add_filter( 'admin_body_class', array( $this, 'dashboard_body_class' ) );
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
+
+		new NPWC_YooAnalytics_Banner();
 	}
 
 	/**
