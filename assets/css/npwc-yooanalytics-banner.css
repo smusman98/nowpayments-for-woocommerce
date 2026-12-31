@@ -1,0 +1,181 @@
+/* YooAnalytics banner on the NOWPayments settings, product and order screens */
+
+#wpbody-content .notice.npwc-yoo-notice {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    margin: 15px 0;
+}
+
+.npwc-yoo-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-sizing: border-box;
+    padding: 20px 52px 20px 22px;
+    padding-inline: 22px 52px;
+    border-radius: 10px;
+    background:
+        radial-gradient(60% 160% at 62% 0%, rgba(124, 92, 240, 0.75) 0%, rgba(124, 92, 240, 0) 70%),
+        radial-gradient(45% 170% at 88% 110%, rgba(38, 166, 184, 0.7) 0%, rgba(38, 166, 184, 0) 70%),
+        #1f2f96;
+    color: #fff;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.npwc-yoo-banner__icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.npwc-yoo-banner__body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.notice .npwc-yoo-banner__body p {
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+.notice .npwc-yoo-banner__body .npwc-yoo-banner__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.npwc-yoo-banner__pill {
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.notice .npwc-yoo-banner__body .npwc-yoo-banner__title {
+    margin: 3px 0 2px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.notice .npwc-yoo-banner__body .npwc-yoo-banner__text {
+    color: #dfe4ff;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.npwc-yoo-banner__actions {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.npwc-yoo-banner a.npwc-yoo-banner__cta {
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2f96;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.npwc-yoo-banner a.npwc-yoo-banner__cta:hover {
+    background: #e8ebff;
+}
+
+.npwc-yoo-banner__note {
+    color: #dfe4ff;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.npwc-yoo-banner__dismiss {
+    padding: 4px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #dfe4ff;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.npwc-yoo-banner__dismiss:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.npwc-yoo-banner a:focus-visible,
+.npwc-yoo-banner__dismiss:focus-visible,
+.npwc-yoo-notice .notice-dismiss:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.npwc-yoo-notice .notice-dismiss::before,
+.npwc-yoo-notice .notice-dismiss:hover::before,
+.npwc-yoo-notice .notice-dismiss:active::before,
+.npwc-yoo-notice .notice-dismiss:focus::before {
+    color: #fff;
+}
+
+@media screen and (max-width: 1100px) {
+    .npwc-yoo-banner {
+        flex-wrap: wrap;
+    }
+
+    .npwc-yoo-banner__body {
+        flex-basis: calc(100% - 72px);
+    }
+
+    .npwc-yoo-banner__actions {
+        align-items: flex-start;
+        margin-inline-start: 72px;
+    }
+
+    .npwc-yoo-banner__dismiss {
+        margin-inline-start: -6px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .npwc-yoo-banner {
+        align-items: flex-start;
+        gap: 14px;
+        padding-inline-start: 16px;
+    }
+
+    .npwc-yoo-banner__icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .npwc-yoo-banner__body {
+        flex-basis: calc(100% - 54px);
+    }
+
+    .npwc-yoo-banner__actions {
+        margin-inline-start: 0;
+    }
+}
