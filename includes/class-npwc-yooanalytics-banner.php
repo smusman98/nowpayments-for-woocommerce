@@ -84,16 +84,7 @@ class NPWC_YooAnalytics_Banner {
 			return;
 		}
 
-		$screen    = $this->get_screen_key();
-		$cta       = $this->get_cta();
-		$learn_url = add_query_arg(
-			array(
-				'utm_source'   => 'plugin-npwc',
-				'utm_medium'   => 'yooanalytics-banner',
-				'utm_campaign' => $screen . '-page',
-			),
-			'https://yooanalytics.com/features'
-		);
+		$cta = $this->get_cta();
 		?>
 		<div class="notice is-dismissible npwc-yoo-notice">
 			<div class="npwc-yoo-banner">
@@ -103,12 +94,13 @@ class NPWC_YooAnalytics_Banner {
 						YooAnalytics
 						<span class="npwc-yoo-banner__pill"><?php esc_html_e( '30-day free trial', 'nowpayments-for-woocommerce' ); ?></span>
 					</p>
-					<p class="npwc-yoo-banner__title"><?php echo esc_html( $this->get_title( $screen ) ); ?></p>
-					<p class="npwc-yoo-banner__text"><?php esc_html_e( 'Revenue, profit, product and customer reports for your store. No card needed.', 'nowpayments-for-woocommerce' ); ?></p>
+					<p class="npwc-yoo-banner__title"><?php esc_html_e( 'You know your sales. Do you know what each order actually earns you?', 'nowpayments-for-woocommerce' ); ?></p>
+					<p class="npwc-yoo-banner__text"><?php esc_html_e( 'Fees, shipping, and product costs quietly eat your margins. Activate YooAnalytics free for 30 days and see your real WooCommerce profit, customer LTV, and best channels in 2 minutes. No credit card required.', 'nowpayments-for-woocommerce' ); ?></p>
 				</div>
 				<div class="npwc-yoo-banner__actions">
 					<a class="npwc-yoo-banner__cta" href="<?php echo esc_url( $cta['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $cta['label'] ); ?></a>
-					<a class="npwc-yoo-banner__link" href="<?php echo esc_url( $learn_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'nowpayments-for-woocommerce' ); ?></a>
+					<span class="npwc-yoo-banner__note"><?php esc_html_e( 'No credit card · Cancel anytime', 'nowpayments-for-woocommerce' ); ?></span>
+					<button type="button" class="npwc-yoo-banner__dismiss"><?php esc_html_e( 'No thanks, I\'ll keep guessing', 'nowpayments-for-woocommerce' ); ?></button>
 				</div>
 			</div>
 		</div>
@@ -137,26 +129,26 @@ class NPWC_YooAnalytics_Banner {
 	 * @return bool
 	 */
 	private function should_show() {
-		return '' !== $this->get_screen_key()
+		return $this->is_supported_screen()
 			&& current_user_can( 'manage_woocommerce' )
 			&& ! class_exists( 'YooAnalytics' )
 			&& ! get_user_meta( get_current_user_id(), self::DISMISSED_META, true );
 	}
 
 	/**
-	 * Which supported screen is being viewed.
+	 * Whether a NOWPayments settings, product or order screen is being viewed.
 	 *
-	 * @return string 'settings', 'product', 'order', or an empty string for any other screen.
+	 * @return bool
 	 */
-	private function get_screen_key() {
+	private function is_supported_screen() {
 		$screen = get_current_screen();
 		if ( ! $screen ) {
-			return '';
+			return false;
 		}
 
 		// Add/edit product, and the products list.
 		if ( in_array( $screen->id, array( 'product', 'edit-product' ), true ) ) {
-			return 'product';
+			return true;
 		}
 
 		// Order list and edit screens. With HPOS both share the ID returned by WooCommerce (function missing in older versions).
@@ -166,7 +158,7 @@ class NPWC_YooAnalytics_Banner {
 		}
 
 		if ( in_array( $screen->id, $order_screens, true ) ) {
-			return 'order';
+			return true;
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only screen check.
@@ -175,29 +167,7 @@ class NPWC_YooAnalytics_Banner {
 		$section = isset( $_GET['section'] ) ? sanitize_text_field( wp_unslash( $_GET['section'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-		if ( 'wc-settings' === $page && 'checkout' === $tab && 'nowpayments' === $section ) {
-			return 'settings';
-		}
-
-		return '';
-	}
-
-	/**
-	 * Headline for the given screen.
-	 *
-	 * @param string $screen Screen key from get_screen_key().
-	 * @return string
-	 */
-	private function get_title( $screen ) {
-		if ( 'product' === $screen ) {
-			return __( 'See which products really make you money', 'nowpayments-for-woocommerce' );
-		}
-
-		if ( 'order' === $screen ) {
-			return __( 'Know what every order really earns you', 'nowpayments-for-woocommerce' );
-		}
-
-		return __( 'Getting paid is step one. See what you actually keep.', 'nowpayments-for-woocommerce' );
+		return 'wc-settings' === $page && 'checkout' === $tab && 'nowpayments' === $section;
 	}
 
 	/**
@@ -210,13 +180,13 @@ class NPWC_YooAnalytics_Banner {
 			if ( current_user_can( 'activate_plugin', self::PLUGIN_FILE ) ) {
 				return array(
 					'url'   => wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( self::PLUGIN_FILE ) ), 'activate-plugin_' . self::PLUGIN_FILE ),
-					'label' => __( 'Activate YooAnalytics', 'nowpayments-for-woocommerce' ),
+					'label' => __( 'Activate My Free 30-Day Trial', 'nowpayments-for-woocommerce' ),
 				);
 			}
 		} elseif ( current_user_can( 'install_plugins' ) ) {
 			return array(
 				'url'   => wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=yooanalytics' ), 'install-plugin_yooanalytics' ),
-				'label' => __( 'Install YooAnalytics', 'nowpayments-for-woocommerce' ),
+				'label' => __( 'Install & Activate Free Trial', 'nowpayments-for-woocommerce' ),
 			);
 		}
 
