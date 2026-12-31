@@ -7,4 +7,8 @@ jQuery( function ( $ ) {
 			nonce: npwcYooAnalyticsBanner.nonce
 		} );
 	} );
+
+	$( document ).on( 'click', '.npwc-yoo-banner__dismiss', function () {
+		$( this ).closest( '.npwc-yoo-notice' ).find( '.notice-dismiss' ).trigger( 'click' );
+	} );
 } );
