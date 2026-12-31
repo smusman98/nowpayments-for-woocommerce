@@ -77,8 +77,9 @@
 .npwc-yoo-banner__actions {
     display: flex;
     flex: none;
+    flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: 6px;
 }
 
 .npwc-yoo-banner a.npwc-yoo-banner__cta {
@@ -98,19 +99,33 @@
     background: #e8ebff;
 }
 
-.npwc-yoo-banner a.npwc-yoo-banner__link {
-    color: #fff;
-    font-size: 13px;
-    font-weight: 500;
-    text-underline-offset: 3px;
-    white-space: nowrap;
+.npwc-yoo-banner__note {
+    color: #dfe4ff;
+    font-size: 11px;
+    line-height: 1.5;
 }
 
-.npwc-yoo-banner a.npwc-yoo-banner__link:hover {
+.npwc-yoo-banner__dismiss {
+    padding: 4px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #dfe4ff;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.npwc-yoo-banner__dismiss:hover {
+    color: #fff;
     text-decoration: none;
 }
 
 .npwc-yoo-banner a:focus-visible,
+.npwc-yoo-banner__dismiss:focus-visible,
 .npwc-yoo-notice .notice-dismiss:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;
@@ -134,8 +149,12 @@
     }
 
     .npwc-yoo-banner__actions {
-        flex-wrap: wrap;
+        align-items: flex-start;
         margin-inline-start: 72px;
+    }
+
+    .npwc-yoo-banner__dismiss {
+        margin-inline-start: -6px;
     }
 }
 
